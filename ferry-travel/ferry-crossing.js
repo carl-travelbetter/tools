@@ -199,10 +199,7 @@ function displayResults(routes)
         });
       });
     results.appendChild(routeCard);
-    getEl('intro').hidden = true;
-    getEl('options-explained').hidden = true;
-    results.hidden = false;
-    getEl('alternatives').hidden = false;
+    
   });
   }
   else
@@ -213,8 +210,11 @@ function displayResults(routes)
     routeCard.innerHTML = `<p><strong>No results found for route selected</strong></p>`+
                         `<p>Please try a different route or look at all routes</p>`;
     results.appendChild(routeCard);
-    results.hidden = false;
   }
+  getEl('intro').hidden = true;
+  getEl('options-explained').hidden = true;
+  results.hidden = false;
+  getEl('alternatives').hidden = false;
 }
 
 //
