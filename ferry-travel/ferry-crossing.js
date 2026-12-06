@@ -121,7 +121,8 @@ function displayResults(routes)
 
   const results = getEl('results');
   results.innerHTML = "";
-
+  if (routes.length > 0)
+  {
    routes.forEach(route => {
       const routeCard = document.createElement('div');
       routeCard.className = 'display-card';
@@ -203,6 +204,17 @@ function displayResults(routes)
     results.hidden = false;
     getEl('alternatives').hidden = false;
   });
+  }
+  else
+  {
+    console.log('No routes found');
+    const routeCard = document.createElement('div');
+    routeCard.className = 'display-card';
+    routeCard.innerHTML = `<p><strong>No results found for route selected</strong></p>`+
+                        `<p>Please try a different route or look at all routes</p>`;
+    results.appendChild(routeCard);
+    results.hidden = false;
+  }
 }
 
 //
